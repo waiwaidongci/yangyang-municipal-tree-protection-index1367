@@ -29,9 +29,13 @@ def clean(row):
         raise ValueError('a tree register window may cover at most ten years')
     if start >= end:
         raise ValueError('buffer date interval is empty or reversed')
-    return {'scope': identifier(row.get('scope'), 'drainage project'), 'tree': identifier(row.get('tree'), 'tree'),
-            'kind': role, 'center': xy(row.get('center')), 'radius_cm': want, 'from': start.isoformat(),
-            'until': end.isoformat(), 'plan': text(row.get('plan'), 'plan reference')}
+    record = {'scope': identifier(row.get('scope'), 'drainage project'), 'tree': identifier(row.get('tree'), 'tree'),
+              'kind': role, 'center': xy(row.get('center')), 'radius_cm': want, 'from': start.isoformat(),
+              'until': end.isoformat(), 'plan': text(row.get('plan'), 'plan reference')}
+    crew = row.get('crew')
+    if crew is not None:
+        record['crew'] = identifier(crew, 'crew')
+    return record
 
 
 def query(data):
